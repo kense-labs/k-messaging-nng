@@ -1,6 +1,6 @@
 namespace messaging_nng;
 import std;
-import .internal.core;
+import .internal.messaging_nng_core;
 
 struct EndpointResult {
     ok:          bool = false,
@@ -22,11 +22,11 @@ fn open_endpoint(
     peer_proto:  i64,
     listen:      bool,
 ) -> EndpointResult {
-    let tr = core::parse_transport(url);
+    let tr = messaging_nng_core::parse_transport(url);
     if tr == 0 {
         return EndpointResult { ok: false, rc: 1, .. };
     }
-    if !core::compatible_pair(local_proto, peer_proto) {
+    if !messaging_nng_core::compatible_pair(local_proto, peer_proto) {
         return EndpointResult { ok: false, rc: 2, transport: tr, .. };
     }
     return EndpointResult { ok: true, rc: 0, transport: tr, is_listener: listen };

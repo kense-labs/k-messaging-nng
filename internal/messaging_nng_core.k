@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_nng_core;
 import std;
 
 // Proto IDs: 1=REQ, 2=REP, 3=PUB, 4=SUB, 5=PUSH, 6=PULL, 7=PAIR
