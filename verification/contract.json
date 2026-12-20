@@ -1,0 +1,8 @@
+{
+  "scope": "NNG 可扩展消息协议端点与对端模式校验（REQ/REP、PUB/SUB、PUSH/PULL、PAIR/PAIR）及传输方案白名单。",
+  "domain": "本地/对端协议角色配对、合法与非法传输前缀（inproc/ipc/tcp）及端口校验组合。",
+  "mutant": [
+    "!core::compatible_pair(local_proto, peer_proto)",
+    "core::compatible_pair(local_proto, peer_proto)"
+  ]
+}
