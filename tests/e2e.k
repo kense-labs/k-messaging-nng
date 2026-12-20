@@ -17,5 +17,11 @@ fn main() {
     // 03: PAIR/PAIR over ipc
     let r3 = messaging_nng::open_endpoint("ipc:///tmp/k.sock", 7, 7, true);
     assert(r3.ok && r3.transport == 2);
+    // diagnostic coverage
+    assert(messaging_nng::nng_diagnostic(0) == "ok");
+    assert(messaging_nng::nng_diagnostic(1) == "unsupported_nng_transport_url");
+    assert(messaging_nng::nng_diagnostic(2) == "incompatible_scalability_protocols");
+    assert(messaging_nng::nng_diagnostic(99) == "unknown_nng_error");
+    assert(messaging_nng::nng_diagnostic(-1) == "unknown_nng_error");
     print("E2E OK");
 }

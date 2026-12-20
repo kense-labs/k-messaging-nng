@@ -1,6 +1,6 @@
 package {
     name = "messaging_nng"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0569 K 消息模式封装 (网络服务 / 消息系统)"
