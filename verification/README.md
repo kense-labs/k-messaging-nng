@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `f2fe351bd6f857ea850c0bce078aba39493a2369`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c3137d755e193ca9ba3154da0ab348183d115d3e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为NNG 可扩展消息协议端点与对端模式校验（REQ/REP、PUB/SUB、PUSH/PULL、PAIR/PAIR）及传输方案白名单。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 6 个，为假的有 30 个。
 - 输入边界为本地/对端协议角色配对、合法与非法传输前缀（inproc/ipc/tcp）及端口校验组合。
-- 契约文件 SHA-256 为 `10a1c214229d300890d7ce183557edaaef3cb5acc65f1b47895ec2b779479a7e`。
+- 契约文件 SHA-256 为 `01b9919693ed9730d4fe87ee7e047e439d4a6b000cc4e125b3d9a431fecf14d4`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `!core::compatible_pair(local_proto, peer_proto)` 改为 `core::compatible_pair(local_proto, peer_proto)` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `!messaging_nng_core::compatible_pair(local_proto, peer_proto)` 改为 `messaging_nng_core::compatible_pair(local_proto, peer_proto)` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

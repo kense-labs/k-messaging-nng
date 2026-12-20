@@ -1,6 +1,6 @@
 # k-messaging-nng
 
-K0569 · 消息模式封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0569 · 消息模式封装 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 NNG 可扩展消息协议端点与对端模式校验（REQ/REP、PUB/SUB、PUSH/PULL、PAIR/PAIR）及传输方案白名单。
 
@@ -11,7 +11,7 @@ NNG 可扩展消息协议端点与对端模式校验（REQ/REP、PUB/SUB、PUSH/
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_nng;`：
 
 ```sh
-k add kense-labs/k-messaging-nng --version "^0.1.0"
+k add kense-labs/k-messaging-nng --version "^0.1.1"
 k lock
 k audit
 ```
