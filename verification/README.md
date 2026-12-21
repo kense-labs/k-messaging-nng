@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `67d71585f65af69957a87b40085179f9eeb99bda`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e711bd561c824c29143dd7dbfb0c4b6b5eb1fd20`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为NNG 可扩展消息协议端点与对端模式校验（REQ/REP、PUB/SUB、PUSH/PULL、PAIR/PAIR）及传输方案白名单。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 6 个，为假的有 30 个。
 - 输入边界为本地/对端协议角色配对、合法与非法传输前缀（inproc/ipc/tcp）及端口校验组合。
