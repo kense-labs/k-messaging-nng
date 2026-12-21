@@ -9,14 +9,14 @@ struct EndpointResult {
     is_listener: bool = false,
 }
 
-fn nng_diagnostic(rc: i64) -> const u8[:] {
+inline fn nng_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_nng_transport_url"; }
     if rc == 2 { return "incompatible_scalability_protocols"; }
     return "unknown_nng_error";
 }
 
-fn open_endpoint(
+inline fn open_endpoint(
     url:         const u8[:],
     local_proto: i64,
     peer_proto:  i64,
